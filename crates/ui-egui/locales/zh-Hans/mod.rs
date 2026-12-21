@@ -1069,6 +1069,7 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Soundbase" => "Soundbase",
         "Space Clips…" => "分散片段…",
         "Spanish" => "西班牙语",
+        "Italian" => "意大利语",
         "Speed" => "速度",
         "Splice" => "Splice",
         "Split into Mono" => "拆分为单声道",

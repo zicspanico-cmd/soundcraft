@@ -1800,6 +1800,7 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "SoundFlow" => "SoundFlow",
         "Space Clips…" => "Espaciar clips…",
         "Spanish" => "Español",
+        "Italian" => "Italiano",
         "Simplified Chinese" => "Chino simplificado",
         "Speed Ramp" => "Speed Ramp",
         "Splice" => "Splice",

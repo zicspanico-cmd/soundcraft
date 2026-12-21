@@ -4,6 +4,8 @@
 mod es;
 #[path = "../locales/fr/mod.rs"]
 mod fr;
+#[path = "../locales/it/mod.rs"]
+mod it;
 #[path = "../locales/pt-BR/mod.rs"]
 mod pt_br;
 #[path = "../locales/zh-Hans/mod.rs"]
@@ -27,13 +29,15 @@ pub enum Language {
     French,
     #[serde(rename = "es")]
     Spanish,
+    #[serde(rename = "it")]
+    Italian,
     #[serde(rename = "zh-Hans")]
     SimplifiedChinese,
 }
 
 impl Language {
     /// All supported languages, in the order they are shown in the language menu.
-    pub const ALL: [Self; 5] = [Self::English, Self::PortugueseBrazil, Self::French, Self::Spanish, Self::SimplifiedChinese];
+    pub const ALL: [Self; 6] = [Self::English, Self::PortugueseBrazil, Self::French, Self::Spanish, Self::Italian, Self::SimplifiedChinese];
 
     /// Stable language tag used in preferences and control commands.
     pub const fn id(self) -> &'static str {
@@ -42,6 +46,7 @@ impl Language {
             Self::PortugueseBrazil => "pt-BR",
             Self::French => "fr",
             Self::Spanish => "es",
+            Self::Italian => "it",
             Self::SimplifiedChinese => "zh-Hans",
         }
     }
@@ -53,6 +58,7 @@ impl Language {
             Self::PortugueseBrazil => "Portuguese (Brazil)",
             Self::French => "French",
             Self::Spanish => "Spanish",
+            Self::Italian => "Italian",
             Self::SimplifiedChinese => "Simplified Chinese",
         }
     }
@@ -65,7 +71,7 @@ impl Language {
     pub fn localize_decimal(self, number: &str) -> String {
         match self {
             Self::English => number.to_owned(),
-            Self::PortugueseBrazil | Self::French | Self::Spanish => number.replace('.', ","),
+            Self::PortugueseBrazil | Self::French | Self::Spanish | Self::Italian => number.replace('.', ","),
             Self::SimplifiedChinese => number.to_owned(),
         }
     }
@@ -77,6 +83,7 @@ impl Language {
             Self::PortugueseBrazil => pt_br::translate(source).unwrap_or(source),
             Self::French => fr::translate(source).unwrap_or(source),
             Self::Spanish => es::translate(source).unwrap_or(source),
+            Self::Italian => it::translate(source).unwrap_or(source),
             Self::SimplifiedChinese => zh_hans::translate(source).unwrap_or(source),
         }
     }
@@ -113,6 +120,7 @@ fn error_text_in(language: Language, message: &str, depth: usize) -> String {
         Language::PortugueseBrazil => pt_br::ERROR_TEMPLATES,
         Language::French => fr::ERROR_TEMPLATES,
         Language::Spanish => es::ERROR_TEMPLATES,
+        Language::Italian => it::ERROR_TEMPLATES,
         Language::SimplifiedChinese => zh_hans::ERROR_TEMPLATES,
     };
     let mut best: Option<(usize, &str, Vec<(String, String)>)> = None;
@@ -390,7 +398,7 @@ mod tests {
         assert_eq!(Language::PortugueseBrazil.text("A source string with no catalog entry"), "A source string with no catalog entry");
         assert_ne!(Language::SimplifiedChinese.text("Appearance"), "Appearance");
         assert_eq!(Language::English.text("Appearance"), "Appearance");
-        for language in [Language::French, Language::Spanish] {
+        for language in [Language::French, Language::Spanish, Language::Italian] {
             assert_ne!(language.text("Appearance"), "Appearance", "{language:?}");
             assert_eq!(language.text("A source string with no catalog entry"), "A source string with no catalog entry");
         }
@@ -417,7 +425,12 @@ mod tests {
             .map(str::trim)
             .filter(|label| !label.is_empty())
             .collect();
-        for (locale, lookup) in [("zh-Hans", super::zh_hans::translate as Lookup), ("pt-BR", super::pt_br::translate), ("es", super::es::translate)] {
+        for (locale, lookup) in [
+            ("zh-Hans", super::zh_hans::translate as Lookup),
+            ("pt-BR", super::pt_br::translate),
+            ("es", super::es::translate),
+            ("it", super::it::translate),
+        ] {
             let missing: Vec<&str> = labels.iter().copied().filter(|label| lookup(label).is_none()).collect();
             assert!(missing.len() < labels.len(), "{locale}: the catalog translates none of the {} menu labels", labels.len());
             if !missing.is_empty() {
@@ -524,10 +537,11 @@ mod tests {
     type Lookup = fn(&str) -> Option<&'static str>;
 
     /// Every catalog: its tag, source file and lookup.
-    const CATALOGS: [(&str, &str, Lookup); 3] = [
+    const CATALOGS: [(&str, &str, Lookup); 4] = [
         ("pt-BR", include_str!("../locales/pt-BR/mod.rs"), super::pt_br::translate),
         ("fr", include_str!("../locales/fr/mod.rs"), super::fr::translate),
         ("es", include_str!("../locales/es/mod.rs"), super::es::translate),
+        ("it", include_str!("../locales/it/mod.rs"), super::it::translate),
     ];
 
     /// Every `"source" => "translation"` pair of a catalog, read from its source file.

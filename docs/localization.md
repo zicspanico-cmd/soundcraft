@@ -17,6 +17,7 @@ This page describes the mechanism. For the Chinese catalog itself see
 | English (source) | `en` | — (the strings live in the code) | fallback for every catalog |
 | 简体中文 — Simplified Chinese | `zh-Hans` | [`crates/ui-egui/locales/zh-Hans/mod.rs`](../crates/ui-egui/locales/zh-Hans/mod.rs) | generated from [`zh-hans.tsv`](../crates/ui-egui/src/i18n/zh-hans.tsv) |
 | Português (Brasil) — Portuguese (Brazil) | `pt-BR` | [`crates/ui-egui/locales/pt-BR/mod.rs`](../crates/ui-egui/locales/pt-BR/mod.rs) | hand-written |
+| Italiano — Italian | `it` | [`crates/ui-egui/locales/it/mod.rs`](../crates/ui-egui/locales/it/mod.rs) | first catalog, keyed on the pt-BR source set; rows also in [`it.tsv`](../crates/ui-egui/src/i18n/it.tsv); engine error templates stay English, as in zh-Hans |
 
 The registry is the `Language` enum in
 [`crates/ui-egui/src/localization.rs`](../crates/ui-egui/src/localization.rs): `ALL` is the order
